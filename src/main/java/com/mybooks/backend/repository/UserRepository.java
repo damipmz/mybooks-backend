@@ -8,8 +8,12 @@ import java.util.Optional;
 public interface UserRepository extends JpaRepository<User, Long> {
 
     // ACA PUEDO INVENTAR METODOS PERSONALIZADOS
+
     // Al escribir "findByUsername", Spring crea automáticamente el SQL para buscar por nombre.
     Optional<User> findByUsername(String username);
 
-    // También podríamos poner: boolean existsByEmail(String email);
+    //Spring detecta "existBy" y crea el SQL para el false/true que devuelve automaticamente.
+    boolean existsByUsername(String username);
+    boolean existsByEmail(String email);
+
 }
